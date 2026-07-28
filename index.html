@@ -7,6 +7,7 @@
     <title>KHAN | Staff Engineer</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="game.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -15,9 +16,11 @@
       <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#games">Games</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
 
@@ -47,9 +50,17 @@
         </div>
       </section>
 
+      <section id="research" class="section-shell section-grid" aria-labelledby="research-title">
+        <p class="section-label">03 / Research</p>
+        <div>
+          <h2 id="research-title">Making communication more efficient.</h2>
+          <p>At Samsung Electronics, I research 3G to 5G modem technologies, new algorithms, power consumption, and efficient connection methods for mobile communication systems.</p>
+        </div>
+      </section>
+
       <section id="projects" class="section-shell" aria-labelledby="projects-title">
         <div class="section-heading">
-          <p class="section-label">03 / Selected projects</p>
+          <p class="section-label">04 / Selected projects</p>
           <h2 id="projects-title">A cross-disciplinary development life.</h2>
         </div>
         <div class="project-grid">
@@ -60,7 +71,7 @@
       </section>
 
       <section id="skills" class="section-shell section-grid" aria-labelledby="skills-title">
-        <p class="section-label">04 / Toolkit</p>
+        <p class="section-label">05 / Toolkit</p>
         <div>
           <h2 id="skills-title">A broad technical toolkit.</h2>
           <ul class="tag-list" aria-label="Technical skills">
@@ -70,11 +81,53 @@
       </section>
 
       <section id="games" class="section-shell game-placeholder" aria-labelledby="games-title">
-        <p class="section-label">05 / Games</p>
+        <p class="section-label">06 / Games</p>
+        <div class="game-layout">
+          <div class="section-heading">
+            <p class="eyebrow">SNAKE / PERSONAL ARCADE</p>
+            <h2 id="games-title">Navigate the signal field.</h2>
+            <p>Enter a nickname, collect data packets, and avoid the roaming interference. The ranking is stored on this device only.</p>
+          </div>
+          <div class="game-panel">
+            <form id="game-start-form" class="game-start-form">
+              <label for="nickname">Nickname <span>(1–10 Korean or English letters)</span></label>
+              <div class="game-start-row">
+                <input id="nickname" name="nickname" type="text" maxlength="10" pattern="[A-Za-z가-힣]{1,10}" autocomplete="off" required>
+                <button class="button button-primary" type="submit">Start</button>
+              </div>
+              <p id="nickname-help" class="form-message" role="status">Use Korean or English letters only.</p>
+            </form>
+            <div class="game-hud" aria-live="polite">
+              <span>Score <strong id="score">0</strong></span>
+              <span>Level <strong id="level">1</strong></span>
+              <span>Best <strong id="best-score">0</strong></span>
+            </div>
+            <div class="game-board-wrap">
+              <canvas id="game-board" width="640" height="512" aria-label="Snake game board"></canvas>
+              <div id="game-message" class="game-message">Enter a nickname to begin.</div>
+            </div>
+            <div class="game-actions">
+              <button id="pause-game" class="button" type="button" disabled>Pause</button>
+              <button id="restart-game" class="button" type="button" disabled>Restart</button>
+            </div>
+            <div class="touch-controls" aria-label="Touch controls">
+              <button type="button" data-direction="up" aria-label="Move up">↑</button>
+              <div><button type="button" data-direction="left" aria-label="Move left">←</button><button type="button" data-direction="down" aria-label="Move down">↓</button><button type="button" data-direction="right" aria-label="Move right">→</button></div>
+            </div>
+            <div class="ranking-panel">
+              <h3>Personal ranking</h3>
+              <ol id="ranking-list"><li>No scores yet.</li></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section-shell section-grid" aria-labelledby="contact-title">
+        <p class="section-label">07 / Contact</p>
         <div>
-          <p class="eyebrow">COMING IN A FUTURE LOOP</p>
-          <h2 id="games-title">A small lab for playful experiments.</h2>
-          <p>The keyboard and touch snake game, random enemies, progressive difficulty, and personal device ranking will be added in a later development loop.</p>
+          <h2 id="contact-title">Let’s connect through LinkedIn.</h2>
+          <p>For professional conversations, please reach out through my LinkedIn profile.</p>
+          <a class="text-link" href="https://www.linkedin.com/in/kwanghyuk-an-026214181/" target="_blank" rel="noreferrer">Open LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
