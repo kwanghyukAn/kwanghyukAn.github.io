@@ -1,17 +1,29 @@
-const navToggle = document.querySelector('.nav-toggle');
-const siteNav = document.querySelector('#site-nav');
+const floatingNavLinks = [...document.querySelectorAll('.floating-nav a')];
+const floatingSections = floatingNavLinks
+  .map((link) => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
 
-if (navToggle && siteNav) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
-    navToggle.setAttribute('aria-expanded', String(!isOpen));
-    siteNav.classList.toggle('is-open', !isOpen);
+function setActiveSection(sectionId) {
+  floatingNavLinks.forEach((link) => {
+    const isActive = link.getAttribute('href') === `#${sectionId}`;
+    if (isActive) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
   });
+}
 
-  siteNav.addEventListener('click', (event) => {
-    if (event.target instanceof HTMLAnchorElement) {
-      navToggle.setAttribute('aria-expanded', 'false');
-      siteNav.classList.remove('is-open');
-    }
+floatingNavLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    const target = link.getAttribute('href')?.slice(1);
+    if (target) setActiveSection(target);
   });
+});
+
+if ('IntersectionObserver' in window && floatingSections.length) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible) setActiveSection(visible.target.id);
+  }, { rootMargin: '-20% 0px -60% 0px', threshold: [0, .25, .5, .75, 1] });
+  floatingSections.forEach((section) => sectionObserver.observe(section));
+} else if (floatingSections[0]) {
+  setActiveSection(floatingSections[0].id);
 }
